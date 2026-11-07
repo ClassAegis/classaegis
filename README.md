@@ -13,6 +13,8 @@
 - **应用生态**(远期):班牌 WebOS 应用框架,打造校园智能生态
 - **私有云端**(可选,M2):多校集中监控、升级包分发、区域统一门户
 
+**产品家族**:雁阵集控(平台)· 雁管家(被控端)· 鸿雁(手机端)· 雁巢(私有云端)
+
 ## 技术栈
 
 Spring Boot 3 · EMQX · MySQL · Redis · MinIO · Vue 3 + Element Plus · Kotlin(Android Agent)· .NET(Windows Agent,规划中)
