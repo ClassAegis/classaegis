@@ -17,7 +17,7 @@
 
 ## 技术栈
 
-Spring Boot 3 · EMQX · MySQL · Redis · MinIO · Vue 3 + Element Plus · Kotlin(Android Agent)· .NET(Windows Agent,规划中)
+Spring Boot 3 · EMQX · MySQL · Redis · MinIO · Vue 3 + Element Plus · Go(被控端)· Kotlin(手机端)
 
 ## 仓库结构(多仓)
 

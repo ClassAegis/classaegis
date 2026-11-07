@@ -76,8 +76,8 @@
 │  └────┬─────┴──────────────────┴───────────────┴─────────────┘ │
 │       │ MQTT over TLS(设备主动长连接)                          │
 │  ┌────▼─────────────────────────────────────────────────────┐ │
-│  │ 客户端 Agent(Android 一体机/班牌 M0-M1,Windows M2)        │ │
-│  │ 激活注册│心跳│执行指令│回执│定时开关机│厂商适配层           │ │
+│  │ 被控端 Agent · 壹课管家(Go)——M0 Windows,后续 UOS/麒麟   │ │
+│  │ 激活│心跳│执行指令│回执│平台适配层(platform)              │ │
 │  └───────────────────────────────────────────────────────────┘ │
 └─────────────────────────────────────────────────────────────────┘
 ```
@@ -102,9 +102,8 @@
 | 缓存 | Redis | 7.x | 会话、在线状态、分布式锁 |
 | 对象存储 | MinIO | (M1 引入) | 文件分发/信息发布内容,内网私有化 |
 | 管理端 | Vue 3 + TS + Element Plus + Vite | — | 国内教育行业事实标准 |
-| Android Agent | Kotlin,Device Owner 方式激活 | minSdk 24 | 一体机主流 Android 7~11;Device Owner 才能静默安装/锁屏/关机 |
-| Windows Agent(M2) | C# / .NET 8 Worker Service | — | 系统服务,自动更新 |
-| 手机端(M2) | Kotlin + Jetpack Compose | minSdk 26 | 管理侧安卓 App,经私有云端中转;与被控端同语言 |
+| 被控端 Agent | **Go** 静态编译单文件 | 1.23 | Windows/Linux/loong64(龙芯信创)一套代码;单文件零依赖 |
+| 手机端(M2) | Kotlin + Jetpack Compose | minSdk 26 | 管理侧安卓 App,经私有云端中转 |
 
 **开源合规红线**:只参考/移植 **Apache 2.0** 项目(Headwind MDM、scrcpy、ThingsBoard、MeshCentral);GPL/AGPL 项目(Veyon、Xibo、RustDesk)只学设计思路,不抄代码。
 
@@ -119,7 +118,7 @@
 | 设备接入网关(MQTT) | 自研 | ThingsBoard Transport 层设计 | 订阅回执、下发指令、在线状态维护 |
 | 指令状态机 + 计划调度 | 自研 | — | **核心差异化**,见 §5.1 |
 | 设备激活/准入 | 自研 + 移植 | hmdm-android 的 provisioning | 激活码 → SN 绑定 → 签发设备密钥 |
-| Android Agent | 自研精简,按模块吸收 | hmdm-android(Apache 2.0,可整段搬) | M0 只做连接+四条指令;静默安装/kiosk 等模块按里程碑吸收 |
+| 被控端 Agent | 自研 | MeshCentral / ThingsBoard agent 设计参考 | Go 单文件;Windows 服务模式 M0 末 |
 | 管理台 Web | 自研 | Element Plus 后台模板起步 | — |
 | 文件分发 | 自研 | — | MinIO 预签名 URL + 分块断点续传 + 分批限速 |
 | 信息发布 | 自研 | Xibo **数据模型**参考(不抄码,AGPL) | 内容/排期/目标三元模型 |
@@ -261,7 +260,7 @@ oneclassmesh-mobile/    # 手机端仓:教师/管理员安卓管理 App(Kotlin +
 - [ ] **server 设备**:激活码生成/核销接口 `POST /api/v1/devices/activate`
 - [ ] **server 指令**:下发 API(多设备)、MQTT 网关(订阅回执)、离线拉取接口、指令超时任务
 - [ ] **server 推送**:WebSocket,指令结果实时推管理台
-- [ ] **agent**:Kotlin 工程;激活 → MQTT 连接 → 心跳 → 执行 LOCK_SCREEN / SEND_MESSAGE / SET_VOLUME / REBOOT → 回执;前台服务常驻 + 开机自启 + msgId 幂等
+- [ ] **agent**:Go 工程(console 模式):连接 → 心跳 → 五指令 → 回执;msgId 幂等 + HMAC 验签;附 ocmctl 联调工具;EMQX Windows 版联调
 - [ ] **web**:登录、设备列表(在线状态/心跳时间)、多选下发、实时结果面板
 
 ### M1:集控 MVP(4~8 周)
@@ -338,3 +337,4 @@ oneclassmesh-mobile/    # 手机端仓:教师/管理员安卓管理 App(Kotlin +
 | 2026-11-07 | 产品家族命名:雁阵集控/雁管家/鸿雁/雁巢 | 用户定调:集控保留「集控」、被控端用「管家」式命名;雁家族统一意象;仓库名与代码命名空间不变 |
 | 2026-11-07 | 中文名与产品家族更名:**雁阵系 → 课脉系**(课脉集控/课脉管家/掌上课脉/课脉中枢) | 用户自拟候选「课脉/壹客」,定「课脉」:课=Class、脉=脉络网络+设备脉搏(双关心跳机制);壹客的「客」字面义偏宾客且同音歧义;实测「课脉」无同名品牌 |
 | 2026-11-07 | 中文名定名「**壹课互联**」(用户自拟,合成壹客+课脉两候选),家族:壹课集控/壹课管家/壹课随身/壹课中枢 | 壹课互联 = OneClassMesh 的中文直译(壹=One,课=Class,互联=Mesh);手机端弃「掌上课脉」结构改「壹课随身」;课脉系留档 |
+| 2026-11-07 | 被控端技术转向:Android → **Go / Windows 优先** | 用户确认管控对象为 Windows/Linux/国产系统,安卓被控端砍除;Go 一套代码覆盖 Win/Linux/loong64(信创预留);手机端(管理侧 App)保留 Kotlin |
