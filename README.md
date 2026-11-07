@@ -26,6 +26,7 @@ Spring Boot 3 · EMQX · MySQL · Redis · MinIO · Vue 3 + Element Plus · Kotl
 | `oneclassmesh-agent` | 客户端:Android Agent + Windows Agent |
 | `oneclassmesh-server` | 核心仓:内网服务端 + Web 管理台 + 部署编排 |
 | `oneclassmesh-cloud` | 私有云端:多校接入、升级分发(M2) |
+| `oneclassmesh-mobile` | 手机端安卓 App:教师/管理员移动管控(M2) |
 
 ## 路线图
 
@@ -33,7 +34,7 @@ Spring Boot 3 · EMQX · MySQL · Redis · MinIO · Vue 3 + Element Plus · Kotl
 |---|---|---|
 | M0 | 打通最小闭环:1 台设备,锁屏/消息/音量/重启四条指令,结果实时回显 | 🔜 下一步 |
 | M1 | 集控 MVP:分组、计划任务、文件分发、审计 | 规划中 |
-| M2 | 信息发布、Windows Agent、私有云端 | 规划在 M2 中 |
+| M2 | 信息发布、Windows Agent、私有云端、手机端 App | 规划中 |
 | M3 | 远程桌面、屏幕监控、应用生态 | 规划中 |
 | — | 规划书 | ✅ v0.1 |
 

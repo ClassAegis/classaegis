@@ -92,6 +92,7 @@
 | 管理端 | Vue 3 + TS + Element Plus + Vite | — | 国内教育行业事实标准 |
 | Android Agent | Kotlin,Device Owner 方式激活 | minSdk 24 | 一体机主流 Android 7~11;Device Owner 才能静默安装/锁屏/关机 |
 | Windows Agent(M2) | C# / .NET 8 Worker Service | — | 系统服务,自动更新 |
+| 手机端(M2) | Kotlin + Jetpack Compose | minSdk 26 | 管理侧安卓 App,经私有云端中转;与被控端同语言 |
 
 **开源合规红线**:只参考/移植 **Apache 2.0** 项目(Headwind MDM、scrcpy、ThingsBoard、MeshCentral);GPL/AGPL 项目(Veyon、Xibo、RustDesk)只学设计思路,不抄代码。
 
@@ -217,7 +218,7 @@ audit_log     (id, school_id, user_id, action, object_type, object_id, detail, c
 ## 6. 仓库结构(多仓)
 
 ```
-github.com/oneclassmesh 组织,5 个仓库:
+github.com/oneclassmesh 组织,6 个仓库:
 
 oneclassmesh/           # 总览仓:README、Roadmap、ADR、贡献指南、issue 模板
 oneclassmesh-docs/      # 文档仓:架构、协议规范、部署手册、API 文档(中英)
@@ -225,6 +226,7 @@ oneclassmesh-agent/     # 客户端仓:android/(Kotlin)+ windows/(.NET,M2)
 oneclassmesh-server/    # 内网服务端仓:server/(Spring Boot)+ web/(Vue 管理台)
                         #            + deploy/(docker-compose、EMQX 配置、TLS 脚本)
 oneclassmesh-cloud/     # 私有云端仓:多校接入、升级分发、状态汇总(M2 启动)
+oneclassmesh-mobile/    # 手机端仓:教师/管理员安卓管理 App(Kotlin + Compose,M2)
 ```
 
 跨仓契约规则:
@@ -269,6 +271,7 @@ oneclassmesh-cloud/     # 私有云端仓:多校接入、升级分发、状态�
 - [ ] Windows Agent(.NET):注册、心跳、锁屏、消息、文件
 - [ ] 静默安装/卸载应用(对接应用仓库)
 - [ ] 私有云端(oneclassmesh-cloud):多校接入、升级包分发、状态汇总、区域统一门户
+- [ ] 手机端安卓 App(Kotlin + Compose):登录、设备列表、快捷指令、结果推送(经云端中转)
 - [ ] 安全策略模块(锁屏密码策略等,标注厂商差异)
 
 ### M3:高阶与生态
@@ -318,3 +321,4 @@ oneclassmesh-cloud/     # 私有云端仓:多校接入、升级分发、状态�
 | 2026-11-07 | 内网私有化部署为一等公民 | 产品定位「数据不出校园」 |
 | 2026-11-07 | License Apache 2.0 | 商用友好,与全部参考项目兼容 |
 | 2026-11-07 | 仓库结构:Monorepo → 多仓(总览/文档/客户端/内网服务端/私有云端) | 用户决策;云端私有部署,只被内网服务端主动外连;设备永不直连云端;跨仓以协议规范为唯一契约 |
+| 2026-11-07 | 新增手机端仓 oneclassmesh-mobile;技术栈 Kotlin + Jetpack Compose | 用户明确四端结构(被控端/内网服务端/私有云端/管理侧安卓 App);手机端经云端中转访问,不直连校园内网 |

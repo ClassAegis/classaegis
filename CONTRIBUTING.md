@@ -11,6 +11,7 @@
 | `oneclassmesh-agent` | 客户端:Android + Windows Agent |
 | `oneclassmesh-server` | 内网服务端 + Web 管理台 + 部署编排 |
 | `oneclassmesh-cloud` | 私有云端:多校接入、升级分发(M2) |
+| `oneclassmesh-mobile` | 手机端:教师/管理员安卓管理 App(M2) |
 
 ## 环境要求
 
