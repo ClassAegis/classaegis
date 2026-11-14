@@ -8,7 +8,7 @@
 | 英文名 | **OneClassMesh**(One·Class·Mesh 三单词,11 字符;暂定) |
 | 中文名 | **壹课互联**(壹=One,课=Class,互联=Mesh;OneClassMesh 的中文直译) |
 | 包名 | `io.github.oneclassmesh` |
-| 开源协议 | Apache License 2.0 |
+| 开源协议 | GNU AGPL-3.0-only |
 | 技术栈 | Spring Boot 3 + Vue 3(已定) |
 | 策略 | 自研为主,参考开源设计(已定) |
 

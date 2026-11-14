@@ -42,4 +42,9 @@ Spring Boot 3 · EMQX · MySQL · Redis · MinIO · Vue 3 + Element Plus · Go(�
 
 ## License
 
-Apache-2.0
+AGPL-3.0-only
+
+
+## 许可证与社区规则
+
+本项目原创代码与文档采用 [AGPL-3.0-only](LICENSE)。第三方材料保留原许可。参见 [安全策略](SECURITY.md)、[贡献指南](CONTRIBUTING.md) 和 [行为准则](CODE_OF_CONDUCT.md)。
